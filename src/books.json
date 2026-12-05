@@ -3,16 +3,16 @@
     "slug": "the-parish-council-has-questions",
     "title": "The Parish Council Has Questions",
     "author": "Fraser Verran",
-    "meta": "Nether Fell",
+    "meta": "In development",
     "category": "Mystery",
     "image": "assets/parish-council.png",
-    "description": "The first Nether Fell mystery featuring Margaret Preece."
+    "description": "The first Nether Fell mystery, featuring Margaret Preece and the peculiar business of village life."
   },
   {
     "slug": "noodle-and-me",
     "title": "Noodle & Me",
     "author": "Debra Upton",
-    "meta": "Second Edition",
+    "meta": "New edition in development",
     "category": "Children’s",
     "image": "assets/noodle-and-me.jpg",
     "description": "A children’s book by Debra Upton."
@@ -21,7 +21,7 @@
     "slug": "my-amazing-magical-force-field",
     "title": "My Amazing Magical Force Field",
     "author": "Debra Upton",
-    "meta": "Children’s",
+    "meta": "In development",
     "category": "Children’s",
     "image": null,
     "description": "A children’s book by Debra Upton."
