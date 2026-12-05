@@ -40,3 +40,14 @@ if (copyButton && copyStatus) {
     }
   });
 }
+// Re-align a newly opened book link after the browser finishes navigation.
+// Preserve normal scroll restoration when returning to a cached page.
+function alignBookLink() {
+  const book = document.querySelector(".book-card:target");
+  if (book) requestAnimationFrame(() => book.scrollIntoView({ block: "start" }));
+}
+
+window.addEventListener("pageshow", event => {
+  if (!event.persisted) alignBookLink();
+});
+window.addEventListener("hashchange", alignBookLink);
