@@ -42,7 +42,7 @@ The normal build writes the deployable website to `dist/`.
 
 Website presentation data remains in `src/books.json`. An exact Publishing Hub staging handoff may additionally be stored as `src/hub-release-feed.json`.
 
-During the build, matching title slugs are overlaid with Hub-owned release/catalogue truth while website-owned category and artwork choices are preserved. Recent-release cards are then derived from the resulting publication dates rather than a hard-coded list.
+During the build, only Brierfield-published Hub records matching titles explicitly cleared for publication in website data (a releaseDate) are overlaid. The exact Hub snapshot is retained separately; independently published editions and records matching projects in development cannot promote those projects to available status. Website-owned category and artwork choices are preserved. Available books require a retailer link; recent-release cards are derived from the resulting publication dates.
 
 To copy an exact Hub handoff into the website source:
 
@@ -72,4 +72,4 @@ The mandatory website operating rules are documented in [`RULEBOOK.md`](RULEBOOK
 
 ## Catalogue announcement policy
 
-List only titles cleared for public mention. Keep withdrawn or independently published titles out of the public catalogue, homepage features and author page, even if historical Hub release data still exists. The catalogue currently identifies only the first Nether Fell mystery; later manuscripts remain private. Do not infer or announce a release order for authors whose first book has not been selected. Changes to pen-name attribution or availability require author confirmation; the Publishing Hub staging feed may lag behind current publication decisions.
+List only titles cleared for public mention. Keep withdrawn or independently published titles out of the public catalogue, homepage features and author page, even if historical Hub release data still exists. The catalogue separates available books from selected projects in development. Only the first Nether Fell mystery is named; later manuscripts remain private. Colouring books are described as a category, without title announcements or dates. No speculative release dates or series lengths. Do not infer or announce a release order for authors whose first book has not been selected. Changes to pen-name attribution or availability require author confirmation; the Publishing Hub staging feed may lag behind current publication decisions.

@@ -86,6 +86,8 @@ export function overlayBooks(websiteBooks, rawFeed) {
   const feed = validateFeed(rawFeed);
   const bySlug = new Map();
   for (const record of feed.records) {
+    // Historical editions from other publishers must not change our catalogue.
+    if (record.publisher !== "Brierfield Publishing") continue;
     const current = bySlug.get(record.title_slug);
     if (isPreferredRecord(record, current)) {
       bySlug.set(record.title_slug, record);
@@ -94,7 +96,7 @@ export function overlayBooks(websiteBooks, rawFeed) {
 
   return websiteBooks.map(book => {
     const record = bySlug.get(book.slug);
-    if (!record) return { ...book };
+    if (!record || !book.releaseDate) return { ...book };
 
     const next = {
       ...book,

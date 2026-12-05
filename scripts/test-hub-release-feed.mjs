@@ -81,7 +81,8 @@ const websiteBooks = [
     slug: "new-book",
     title: "Old Site Title",
     author: "Old Site Author",
-    meta: "Coming soon",
+    meta: "Released 1 October 2026",
+    releaseDate: "2026-10-01",
     category: "Website Category",
     image: "assets/site-owned.jpg",
     description: "Old site description",
@@ -91,7 +92,8 @@ const websiteBooks = [
     slug: "older-book",
     title: "Older Site Book",
     author: "Older Site Author",
-    meta: "Old",
+    meta: "Published 1 September 2026",
+    releaseDate: "2026-09-01",
     category: "Fiction",
     image: null,
     description: "Preserve me when Hub has no description.",
@@ -167,5 +169,17 @@ const multiEditionFeed = {
 const selected = overlayBooks([websiteBooks[0]], multiEditionFeed)[0];
 assert.equal(selected.description, "Current live edition.");
 assert.equal(selected.releaseDate, "2026-10-04");
+
+// A matching historical record cannot override an unpublished project, or
+// import independently published editions as Brierfield releases.
+const developmentBook = { ...websiteBooks[0], meta: "In development" };
+delete developmentBook.releaseDate;
+assert.deepEqual(overlayBooks([developmentBook], feed), [developmentBook]);
+const independentFeed = {
+  schema: FEED_SCHEMA,
+  record_count: 1,
+  records: [{ ...feed.records[0], publisher: "Independently published" }]
+};
+assert.deepEqual(overlayBooks([websiteBooks[0]], independentFeed), [websiteBooks[0]]);
 
 console.log("Hub release feed staging overlay contract: OK");

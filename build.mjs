@@ -72,11 +72,13 @@ const featuredSlugs = [
 
 const featured = featuredSlugs
   .map(slug => books.find(book => book.slug === slug))
-  .filter(Boolean);
-const recentReleases = recentReleaseBooks(books, 2);
+  .filter(book => book && !book.releaseDate);
+const available = recentReleaseBooks(books.filter(book => book.productUrl || book.amazonUrl), books.length);
+const recentReleases = available.slice(0, 2);
 const featuredHtml = featured.map(book => bookCard(book, true)).join("\n");
 const recentReleasesHtml = recentReleases.map(book => releaseCard(book)).join("\n");
-const allBooksHtml = books.map(book => bookCard(book, false)).join("\n");
+const availableHtml = available.map(book => releaseCard(book)).join("\n");
+const developmentHtml = books.filter(book => !book.releaseDate).map(book => bookCard(book, false)).join("\n");
 
 await rm(out, { recursive: true, force: true });
 await mkdir(new URL("./assets/", out), { recursive: true });
@@ -89,7 +91,8 @@ for (const page of site.pages) {
   content = content
     .replaceAll("{{FEATURED_BOOKS}}", featuredHtml)
     .replaceAll("{{RECENT_RELEASES}}", recentReleasesHtml)
-    .replaceAll("{{ALL_BOOKS}}", allBooksHtml);
+    .replaceAll("{{AVAILABLE_BOOKS}}", availableHtml)
+    .replaceAll("{{DEVELOPMENT_BOOKS}}", developmentHtml);
 
   const canonicalPath = page.file === "index.html" ? "" : page.file;
   const canonical = site.domain + "/" + canonicalPath;
