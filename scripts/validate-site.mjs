@@ -126,12 +126,15 @@ for (const name of htmlFiles) {
 
   const refs = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map(match => match[1]);
   for (const ref of refs) {
-    if (/^(https?:|mailto:|tel:|#)/.test(ref)) continue;
+    if (/^(https?:|mailto:|tel:)/.test(ref)) continue;
     const clean = ref.split(/[?#]/)[0];
-    if (!clean) continue;
-    const target = resolve(dirname(file), clean);
+    const target = clean ? resolve(dirname(file), clean) : file;
     if (!target.startsWith(root) || !(await exists(target))) {
       broken.push(name + " -> " + ref);
+    } else if (ref.includes("#")) {
+      const fragment = ref.split("#")[1];
+      const targetHtml = await readFile(target, "utf8");
+      if (!targetHtml.includes('id="' + fragment + '"')) broken.push(name + " -> " + ref);
     }
   }
 }
@@ -140,6 +143,12 @@ if (broken.length) {
 }
 
 const home = await readFile(join(root, "index.html"), "utf8");
+const authors = await readFile(join(root, "authors.html"), "utf8");
+for (const list of authors.matchAll(/<div class="title-list">([\s\S]*?)<\/div>/g)) {
+  if (!list[1].includes('href="books.html#') || list[1].includes("<span>")) {
+    throw new Error("Author title labels must be catalogue links");
+  }
+}
 const catalogue = await readFile(join(root, "books.html"), "utf8");
 const available = between(catalogue, 'id="available">', '</section>');
 const development = between(catalogue, 'id="in-development">', '</section>');
@@ -149,7 +158,7 @@ if (!available.includes("Published books") || !development.includes("In developm
 if (development.includes('class="text-link release-link"') || development.includes(" · Released ")) {
   throw new Error("Development projects must not carry release dates or retailer links");
 }
-for (const card of available.split('<article class="book-card book-card-release">').slice(1)) {
+for (const card of available.split('<article class="book-card book-card-release"').slice(1)) {
   if (!card.includes('class="text-link release-link"')) {
     throw new Error("Available catalogue cards require a retailer link");
   }
