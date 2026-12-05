@@ -36,6 +36,11 @@ function releaseCard(book) {
   const cover = book.image
     ? '<div class="cover-art"><img src="' + esc(book.image) + '" alt="Cover of ' + esc(book.title) + '" loading="lazy"></div>'
     : '<div class="cover-art cover-placeholder" aria-label="' + esc(book.title) + ' cover not currently shown"><span>' + esc(book.title) + '</span></div>';
+  const productUrl = book.productUrl || book.amazonUrl || "";
+  const retailer = book.productRetailer || (book.amazonUrl ? "Amazon UK" : "");
+  const productLink = productUrl
+    ? '<a class="text-link release-link" href="' + esc(productUrl) + '" target="_blank" rel="noopener noreferrer">View on ' + esc(retailer || "retailer") + ' <span aria-hidden="true">→</span></a>'
+    : "";
   return '<article class="book-card book-card-release">' +
     cover +
     '<div class="book-copy">' +
@@ -43,7 +48,7 @@ function releaseCard(book) {
     '<h3>' + esc(book.title) + '</h3>' +
     '<p class="book-meta">' + esc(book.author) + ' · Released ' + esc(book.releaseDateDisplay) + '</p>' +
     '<p class="book-description">' + esc(book.description) + '</p>' +
-    '<a class="text-link release-link" href="' + esc(book.amazonUrl) + '" target="_blank" rel="noopener noreferrer">View on Amazon <span aria-hidden="true">→</span></a>' +
+    productLink +
     '</div></article>';
 }
 
@@ -52,16 +57,16 @@ const featuredSlugs = [
   "noodle-and-me"
 ];
 
-const recentReleaseSlugs = [
-  "becoming-limitless",
-  "inner-pathway-reflective-journal"
-];
-
-const featured = featuredSlugs.map(slug => books.find(book => book.slug === slug));
-const recentReleases = recentReleaseSlugs.map(slug => books.find(book => book.slug === slug));
+const featured = featuredSlugs
+  .map(slug => books.find(book => book.slug === slug))
+  .filter(book => book && !book.releaseDate);
+const available = books.filter(book => book.releaseDate && book.amazonUrl)
+  .sort((a, b) => b.releaseDate.localeCompare(a.releaseDate) || a.slug.localeCompare(b.slug));
+const recentReleases = available.slice(0, 2);
 const featuredHtml = featured.map(book => bookCard(book, true)).join("\n");
 const recentReleasesHtml = recentReleases.map(book => releaseCard(book)).join("\n");
-const allBooksHtml = books.map(book => bookCard(book, false)).join("\n");
+const availableHtml = available.map(book => releaseCard(book)).join("\n");
+const developmentHtml = books.filter(book => !book.releaseDate).map(book => bookCard(book, false)).join("\n");
 
 await rm(out, { recursive: true, force: true });
 await mkdir(new URL("./assets/", out), { recursive: true });
@@ -74,7 +79,8 @@ for (const page of site.pages) {
   content = content
     .replaceAll("{{FEATURED_BOOKS}}", featuredHtml)
     .replaceAll("{{RECENT_RELEASES}}", recentReleasesHtml)
-    .replaceAll("{{ALL_BOOKS}}", allBooksHtml);
+    .replaceAll("{{AVAILABLE_BOOKS}}", availableHtml)
+    .replaceAll("{{DEVELOPMENT_BOOKS}}", developmentHtml);
 
   const canonicalPath = page.file === "index.html" ? "" : page.file;
   const canonical = site.domain + "/" + canonicalPath;
