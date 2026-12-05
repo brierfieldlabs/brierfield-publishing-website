@@ -1,12 +1,26 @@
   <section class="page-hero">
     <div class="wrap narrow">
-      <p class="eyebrow">Our catalogue</p>
+      <p class="eyebrow">Our books</p>
       <h1>Books with their own identity.</h1>
-      <p class="lede">Fiction, mystery, horror, children’s books and reflective publishing. Different voices, different readers, one careful production standard.</p>
+      <p class="lede">Explore our published books and a small selection of projects in development. We announce new titles as they are ready.</p>
     </div>
   </section>
-  <section class="section">
+  <section class="soft-section" id="available">
     <div class="wrap">
-      <div class="book-grid catalogue-grid">{{ALL_BOOKS}}</div>
+      <div class="section-heading"><div><p class="eyebrow">Available now</p><h2>Published books</h2></div></div>
+      <div class="book-grid release-grid">{{AVAILABLE_BOOKS}}</div>
+    </div>
+  </section>
+  <section class="section" id="in-development">
+    <div class="wrap">
+      <div class="section-heading"><div><p class="eyebrow">In development</p><h2>Fiction and children’s books</h2></div></div>
+      <div class="book-grid catalogue-grid">{{DEVELOPMENT_BOOKS}}</div>
+    </div>
+  </section>
+  <section class="soft-section">
+    <div class="wrap narrow">
+      <p class="eyebrow">In development</p>
+      <h2>Colouring books</h2>
+      <p>We are developing colouring books for adults who enjoy taking their time over a page, with thoughtful designs and space to switch off.</p>
     </div>
   </section>

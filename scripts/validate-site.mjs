@@ -140,6 +140,20 @@ if (broken.length) {
 }
 
 const home = await readFile(join(root, "index.html"), "utf8");
+const catalogue = await readFile(join(root, "books.html"), "utf8");
+const available = between(catalogue, 'id="available">', '</section>');
+const development = between(catalogue, 'id="in-development">', '</section>');
+if (!available.includes("Published books") || !development.includes("In development")) {
+  throw new Error("Catalogue must distinguish available books from development projects");
+}
+if (development.includes('class="text-link release-link"') || development.includes(" · Released ")) {
+  throw new Error("Development projects must not carry release dates or retailer links");
+}
+for (const card of available.split('<article class="book-card book-card-release">').slice(1)) {
+  if (!card.includes('class="text-link release-link"')) {
+    throw new Error("Available catalogue cards require a retailer link");
+  }
+}
 if (!home.includes("data-menu-toggle") || !home.includes("assets/site.js")) {
   throw new Error("Responsive navigation JavaScript is not wired into the site");
 }
