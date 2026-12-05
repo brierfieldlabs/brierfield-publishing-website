@@ -20,32 +20,32 @@ function bookCard(book, compact = false) {
   const coverClass = compact ? "cover-art cover-art-small" : "cover-art";
   const cover = book.image
     ? '<div class="' + coverClass + '"><img src="' + esc(book.image) + '" alt="Cover of ' + esc(book.title) + '" loading="lazy"></div>'
-    : '<div class="' + coverClass + ' cover-placeholder" aria-label="' + esc(book.title) + ' cover not currently shown"><span>' + esc(book.title) + '</span></div>';
+    : '<div class="' + coverClass + ' cover-placeholder" aria-label="' + esc(book.title) + ' cover not currently shown"><span>Cover to come</span></div>';
   const description = compact ? "" : '<p class="book-description">' + esc(book.description) + '</p>';
-  return '<article class="book-card' + (compact ? ' book-card-compact' : '') + '">' +
+  return '<article class="book-card' + (compact ? ' book-card-compact' : '') + '"' + (compact ? '' : ' id="' + esc(book.slug) + '" tabindex="-1"') + '>' +
     cover +
     '<div class="book-copy">' +
     '<p class="book-category">' + esc(book.category) + '</p>' +
-    '<h3>' + esc(book.title) + '</h3>' +
+    '<h3>' + (compact ? '<a href="books.html#' + esc(book.slug) + '">' + esc(book.title) + '</a>' : esc(book.title)) + '</h3>' +
     '<p class="book-meta">' + esc(book.author) + ' · ' + esc(book.meta) + '</p>' +
     description +
     '</div></article>';
 }
 
-function releaseCard(book) {
+function releaseCard(book, onCatalogue = false) {
   const cover = book.image
     ? '<div class="cover-art"><img src="' + esc(book.image) + '" alt="Cover of ' + esc(book.title) + '" loading="lazy"></div>'
-    : '<div class="cover-art cover-placeholder" aria-label="' + esc(book.title) + ' cover not currently shown"><span>' + esc(book.title) + '</span></div>';
+    : '<div class="cover-art cover-placeholder" aria-label="' + esc(book.title) + ' cover not currently shown"><span>Cover to come</span></div>';
   const productUrl = book.productUrl || book.amazonUrl || "";
   const retailer = book.productRetailer || (book.amazonUrl ? "Amazon UK" : "");
   const productLink = productUrl
     ? '<a class="text-link release-link" href="' + esc(productUrl) + '" target="_blank" rel="noopener noreferrer">View on ' + esc(retailer || "retailer") + ' <span aria-hidden="true">→</span></a>'
     : "";
-  return '<article class="book-card book-card-release">' +
+  return '<article class="book-card book-card-release"' + (onCatalogue ? ' id="' + esc(book.slug) + '" tabindex="-1"' : '') + '>' +
     cover +
     '<div class="book-copy">' +
     '<p class="book-category">' + esc(book.category) + '</p>' +
-    '<h3>' + esc(book.title) + '</h3>' +
+    '<h3>' + (onCatalogue ? esc(book.title) : '<a href="books.html#' + esc(book.slug) + '">' + esc(book.title) + '</a>') + '</h3>' +
     '<p class="book-meta">' + esc(book.author) + ' · Released ' + esc(book.releaseDateDisplay) + '</p>' +
     '<p class="book-description">' + esc(book.description) + '</p>' +
     productLink +
@@ -65,7 +65,7 @@ const available = books.filter(book => book.releaseDate && book.amazonUrl)
 const recentReleases = available.slice(0, 2);
 const featuredHtml = featured.map(book => bookCard(book, true)).join("\n");
 const recentReleasesHtml = recentReleases.map(book => releaseCard(book)).join("\n");
-const availableHtml = available.map(book => releaseCard(book)).join("\n");
+const availableHtml = available.map(book => releaseCard(book, true)).join("\n");
 const developmentHtml = books.filter(book => !book.releaseDate).map(book => bookCard(book, false)).join("\n");
 
 await rm(out, { recursive: true, force: true });
