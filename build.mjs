@@ -66,8 +66,8 @@ function releaseCard(book, onCatalogue = false) {
 }
 
 const featuredSlugs = [
-  "the-parish-council-has-questions",
-  "noodle-and-me"
+  "noodle-and-me",
+  "the-parish-council-has-questions"
 ];
 
 const featured = featuredSlugs
