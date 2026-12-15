@@ -50,7 +50,7 @@ button{font:inherit}
 .book-card{min-width:0;scroll-margin-top:4rem}
 .book-card:target{outline:2px solid #8a6114;outline-offset:6px;border-radius:4px}
 .book-copy{min-width:0;overflow-wrap:anywhere}
-.featured-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}
+.featured-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1140px}
 .catalogue-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .cover-art{width:142px;height:213px;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;background:transparent}
 .cover-art-small{width:118px;height:177px}
