@@ -28,7 +28,8 @@ button{font:inherit}
 .eyebrow{margin:0 0 10px;text-transform:uppercase;letter-spacing:.18em;font-size:12px;color:#765725;font-weight:700}
 .eyebrow-light,.home-hero .eyebrow,.page-hero .eyebrow{color:#D9B980}
 .home-hero h1,.page-hero h1{font:500 clamp(44px,5vw,62px)/1.04 Georgia,serif;color:var(--paper);margin:0 0 22px}
-.hero-lede,.lede{font:20px/1.55 Georgia,serif;color:#DCE5EF;max-width:700px}
+.hero-lede,.lede{font:20px/1.55 Georgia,serif;color:#40546A;max-width:700px}
+.home-hero .hero-lede,.page-hero .lede{color:#DCE5EF}
 .hero-mark{margin:0;padding:24px 0 24px 30px;border-left:2px solid var(--gold);font:27px/1.38 Georgia,serif;color:var(--paper)}
 .button{display:inline-flex;align-items:center;justify-content:center;margin-top:13px;padding:12px 18px;border:1px solid var(--navy);border-radius:4px;background:var(--navy);color:var(--white);text-decoration:none;font-weight:700;cursor:pointer}
 .button:hover{background:var(--navy-2);border-color:var(--navy-2)}
