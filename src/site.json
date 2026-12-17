@@ -9,13 +9,13 @@
       "file": "index.html",
       "title": "Brierfield Publishing | Independent UK Publisher",
       "description": "Small independent UK publisher of fiction, children’s books, puzzle books, colouring books and reflective titles, with care for every finished book.",
-      "active": "",
+      "active": "home",
       "content": "home.html"
     },
     {
       "file": "books.html",
       "title": "Books | Brierfield Publishing",
-      "description": "Explore published books and selected fiction, children’s books, puzzle books and colouring books in development at Brierfield Publishing.",
+      "description": "Browse fiction, children’s books, puzzles, colouring books and wellbeing titles from Brierfield Publishing.",
       "active": "books",
       "content": "books.html"
     },
@@ -36,7 +36,7 @@
     {
       "file": "services.html",
       "title": "Publishing Services | Brierfield Publishing",
-      "description": "Book interiors, cover production, ISBN and metadata, distribution and legal-deposit support from Brierfield Publishing.",
+      "description": "Typesetting, proofing, cover production, publishing and distribution support from Brierfield Publishing.",
       "active": "services",
       "content": "services.html"
     },

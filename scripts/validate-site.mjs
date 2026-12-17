@@ -150,17 +150,21 @@ for (const list of authors.matchAll(/<div class="title-list">([\s\S]*?)<\/div>/g
   }
 }
 const catalogue = await readFile(join(root, "books.html"), "utf8");
-const available = between(catalogue, 'id="available">', '</section>');
-const development = between(catalogue, 'id="in-development">', '</section>');
-if (!available.includes("Published books") || !development.includes("In development")) {
-  throw new Error("Catalogue must distinguish available books from development projects");
+for (const id of ["fiction", "children", "puzzles", "colouring", "wellbeing"]) {
+  if (!catalogue.includes('id="' + id + '"') || !catalogue.includes('href="#' + id + '"')) {
+    throw new Error("Missing catalogue category or navigation link: " + id);
+  }
 }
-if (development.includes('class="text-link release-link"') || development.includes(" · Released ")) {
-  throw new Error("Development projects must not carry release dates or retailer links");
-}
-for (const card of available.split('<article class="book-card book-card-release"').slice(1)) {
-  if (!card.includes('class="text-link release-link"')) {
-    throw new Error("Available catalogue cards require a retailer link");
+const sourceBooks = JSON.parse(await readFile(resolve("src/books.json"), "utf8"));
+for (const book of sourceBooks) {
+  const marker = 'id="' + book.slug + '"';
+  const cards = catalogue.split(marker);
+  if (cards.length !== 2) throw new Error("Catalogue must contain each cleared book exactly once: " + book.slug);
+  const card = cards[1].split("</article>")[0];
+  const hasRetailer = card.includes('class="text-link release-link"');
+  if (book.releaseDate && !hasRetailer) throw new Error("Available catalogue cards require a retailer link: " + book.slug);
+  if (!book.releaseDate && (hasRetailer || card.includes(" · Released "))) {
+    throw new Error("Development projects must not carry release dates or retailer links: " + book.slug);
   }
 }
 if (!home.includes("data-menu-toggle") || !home.includes("assets/site.js")) {
