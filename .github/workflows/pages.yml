@@ -18,7 +18,7 @@ concurrency:
 jobs:
   validate:
     name: Build and validate
-    runs-on: [self-hosted, Linux, X64, brierfield, normal-ci, github]
+    runs-on: ubuntu-24.04
     steps:
       - name: Check out source
         uses: actions/checkout@v7
@@ -37,7 +37,7 @@ jobs:
     name: Package GitHub Pages
     if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/staging')
     needs: validate
-    runs-on: [self-hosted, Linux, X64, brierfield, normal-ci, github]
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
       pages: read
@@ -86,7 +86,7 @@ jobs:
   deploy:
     name: Deploy GitHub Pages
     needs: package
-    runs-on: [self-hosted, Linux, X64, brierfield, normal-ci, github]
+    runs-on: ubuntu-24.04
     permissions:
       actions: read
       contents: read
