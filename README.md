@@ -58,6 +58,7 @@ A successful Hub sync or staging build never grants production approval.
 - `staging` is the test source.
 - Pushes to either branch are validated on the Brierfield runner.
 - GitHub Pages deploys one combined artifact containing production at the domain root and staging under `/staging/`.
+- Packaging and deployment run in separate jobs. The upload is named per run attempt and deployment checks its exact artifact ID with a bounded retry before invoking Pages. If deployment fails, rerun only the failed deploy job while the artifact is retained; this reuses the upload rather than creating a duplicate. If the artifact has expired, rerun all jobs. This mitigates the upstream [artifact visibility race](https://github.com/actions/deploy-pages/issues/451).
 - **Mandatory release gate:** every change MUST be reviewed on `staging` first. Promotion to `main` requires an explicit instruction to publish/promote the reviewed change. See [`RULEBOOK.md`](RULEBOOK.md).
 
 ## Rules
