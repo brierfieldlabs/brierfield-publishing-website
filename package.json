@@ -7,7 +7,6 @@
   },
   "scripts": {
     "build": "node build.mjs",
-    "check": "node scripts/test-hub-release-feed.mjs && node scripts/validate-site.mjs",
-    "sync:hub-release": "node scripts/sync-hub-release-feed.mjs"
+    "check": "node scripts/validate-site.mjs"
   }
 }
