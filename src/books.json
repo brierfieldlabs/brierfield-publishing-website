@@ -2,11 +2,14 @@
   {
     "slug": "noodle-and-me",
     "title": "Noodle & Me",
-    "author": "Debra Upton",
-    "meta": "Coming soon (new edition)",
+    "author": "Hannah Upton & Debra Upton",
+    "meta": "Released 13 December 2026",
     "category": "Children’s",
     "image": "assets/noodle-and-me.jpg",
-    "description": "An illustrated children’s book about recognising feelings, noticing body signals and finding ways to feel calm."
+    "description": "An illustrated children’s book about recognising feelings, noticing body signals and finding ways to feel calm.",
+    "releaseDate": "2026-12-13",
+    "releaseDateDisplay": "13 December 2026",
+    "amazonUrl": "https://www.amazon.co.uk/dp/1911904000"
   },
   {
     "slug": "the-parish-council-has-questions",
@@ -32,7 +35,7 @@
     "author": "Debra Upton",
     "meta": "In development",
     "category": "Children’s",
-    "image": null,
+    "image": "assets/my-amazing-magical-force-field.jpg",
     "description": "A children’s book by Debra Upton."
   },
   {
