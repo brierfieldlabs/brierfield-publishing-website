@@ -53,9 +53,9 @@ function releaseCard(book, onCatalogue = false) {
 }
 
 const featuredSlugs = [
-  "noodle-and-me",
   "the-parish-council-has-questions",
-  "remember-when-the-1970s"
+  "remember-when-the-1970s",
+  "my-amazing-magical-force-field"
 ];
 
 const featured = featuredSlugs
@@ -63,7 +63,7 @@ const featured = featuredSlugs
   .filter(book => book && !book.releaseDate);
 const available = books.filter(book => book.releaseDate && book.amazonUrl)
   .sort((a, b) => b.releaseDate.localeCompare(a.releaseDate) || a.slug.localeCompare(b.slug));
-const recentReleases = available.slice(0, 2);
+const recentReleases = available.slice(0, 3);
 const featuredHtml = featured.map(book => bookCard(book, true)).join("\n");
 const recentReleasesHtml = recentReleases.map(book => releaseCard(book)).join("\n");
 const catalogueGroups = {
