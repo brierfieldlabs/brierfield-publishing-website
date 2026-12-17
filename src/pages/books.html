@@ -2,32 +2,45 @@
     <div class="wrap narrow">
       <p class="eyebrow">Our books</p>
       <h1>Books with their own identity.</h1>
-      <p class="lede">Explore our published books and a small selection of forthcoming books and projects in development. We announce new titles as they are ready.</p>
+      <p class="lede">Explore our books by interest, from published titles to forthcoming books and selected projects in development.</p>
+      <nav class="title-list" aria-label="Browse book categories">
+        <a href="#fiction">Fiction</a>
+        <a href="#children">Children’s books</a>
+        <a href="#puzzles">Puzzles &amp; wordsearches</a>
+        <a href="#colouring">Colouring books</a>
+        <a href="#wellbeing">Wellbeing &amp; journals</a>
+      </nav>
     </div>
   </section>
-  <section class="soft-section" id="available">
+  <section class="soft-section" id="fiction">
     <div class="wrap">
-      <div class="section-heading"><div><p class="eyebrow">Available now</p><h2>Published books</h2></div></div>
-      <div class="book-grid release-grid">{{AVAILABLE_BOOKS}}</div>
+      <div class="section-heading"><div><p class="eyebrow">Stories to disappear into</p><h2>Fiction</h2></div></div>
+      <div class="book-grid catalogue-grid">{{CATALOGUE_FICTION}}</div>
     </div>
   </section>
-  <section class="section" id="in-development">
+  <section class="section" id="children">
     <div class="wrap">
-      <div class="section-heading"><div><p class="eyebrow">In development and coming soon</p><h2>Forthcoming books</h2></div></div>
-      <div class="book-grid catalogue-grid">{{DEVELOPMENT_BOOKS}}</div>
+      <div class="section-heading"><div><p class="eyebrow">For younger readers</p><h2>Children’s books</h2></div></div>
+      <div class="book-grid catalogue-grid">{{CATALOGUE_CHILDREN}}</div>
     </div>
   </section>
-  <section class="soft-section">
-    <div class="wrap narrow">
+  <section class="soft-section" id="puzzles">
+    <div class="wrap">
+      <div class="section-heading"><div><p class="eyebrow">Brierfield Puzzles</p><h2>Puzzles &amp; wordsearches</h2></div></div>
+      <p>Our puzzle books bring together familiar favourites, nostalgic themes and satisfying challenges. Our wordsearch collections celebrate British life and popular culture, with puzzles to enjoy at your own pace.</p>
+      <div class="book-grid catalogue-grid">{{CATALOGUE_PUZZLES}}</div>
+    </div>
+  </section>
+  <section class="section" id="colouring">
+    <div class="wrap">
       <div class="section-heading"><div><p class="eyebrow">In development</p><h2>Colouring books</h2></div></div>
       <p>We are developing colouring books for adults who enjoy taking their time over a page, with thoughtful designs and space to switch off.</p>
+      <div class="book-grid catalogue-grid">{{CATALOGUE_COLOURING}}</div>
     </div>
   </section>
-
-  <section class="section" id="puzzles">
-    <div class="wrap narrow">
-      <div class="section-heading"><div><p class="eyebrow">Brierfield Puzzles</p><h2>Puzzles and wordsearches</h2></div></div>
-      <p>Our puzzle books bring together familiar favourites, nostalgic themes and satisfying challenges. Our wordsearch collections celebrate British life and popular culture, with puzzles to enjoy at your own pace.</p>
-      <p>Explore our first forthcoming title, <a href="books.html#remember-when-the-1970s">Remember When? The 1970s</a>.</p>
+  <section class="soft-section" id="wellbeing">
+    <div class="wrap">
+      <div class="section-heading"><div><p class="eyebrow">Books to return to</p><h2>Wellbeing &amp; journals</h2></div></div>
+      <div class="book-grid catalogue-grid">{{CATALOGUE_WELLBEING}}</div>
     </div>
   </section>
