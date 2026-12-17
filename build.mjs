@@ -1,24 +1,11 @@
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 
-import {
-  FEED_SCHEMA,
-  overlayBooks,
-  recentReleaseBooks
-} from "./scripts/hub-release-feed.mjs";
-
 const root = new URL("./", import.meta.url);
 const src = new URL("./src/", root);
 const out = new URL("./dist/", root);
 
 const site = JSON.parse(await readFile(new URL("site.json", src), "utf8"));
-const websiteBooks = JSON.parse(await readFile(new URL("books.json", src), "utf8"));
-let hubFeed = { schema: FEED_SCHEMA, record_count: 0, records: [] };
-try {
-  hubFeed = JSON.parse(await readFile(new URL("hub-release-feed.json", src), "utf8"));
-} catch (error) {
-  if (error?.code !== "ENOENT") throw error;
-}
-const books = overlayBooks(websiteBooks, hubFeed);
+const books = JSON.parse(await readFile(new URL("books.json", src), "utf8"));
 const layout = await readFile(new URL("layout.html", src), "utf8");
 
 function esc(value) {
@@ -50,7 +37,7 @@ function releaseCard(book, onCatalogue = false) {
     ? '<div class="cover-art"><img src="' + esc(book.image) + '" alt="Cover of ' + esc(book.title) + '" loading="lazy"></div>'
     : '<div class="cover-art cover-placeholder" aria-label="' + esc(book.title) + ' cover not currently shown"><span>Cover to come</span></div>';
   const productUrl = book.productUrl || book.amazonUrl || "";
-  const retailer = book.productRetailer || (book.amazonUrl ? "Amazon" : "");
+  const retailer = book.productRetailer || (book.amazonUrl ? "Amazon UK" : "");
   const productLink = productUrl
     ? '<a class="text-link release-link" href="' + esc(productUrl) + '" target="_blank" rel="noopener noreferrer">View on ' + esc(retailer || "retailer") + ' <span aria-hidden="true">→</span></a>'
     : "";
@@ -74,7 +61,8 @@ const featuredSlugs = [
 const featured = featuredSlugs
   .map(slug => books.find(book => book.slug === slug))
   .filter(book => book && !book.releaseDate);
-const available = recentReleaseBooks(books.filter(book => book.productUrl || book.amazonUrl), books.length);
+const available = books.filter(book => book.releaseDate && book.amazonUrl)
+  .sort((a, b) => b.releaseDate.localeCompare(a.releaseDate) || a.slug.localeCompare(b.slug));
 const recentReleases = available.slice(0, 2);
 const featuredHtml = featured.map(book => bookCard(book, true)).join("\n");
 const recentReleasesHtml = recentReleases.map(book => releaseCard(book)).join("\n");
