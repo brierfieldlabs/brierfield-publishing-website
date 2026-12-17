@@ -33,18 +33,17 @@ jobs:
       - name: Validate site
         run: npm run check
 
-  deploy:
-    name: Deploy GitHub Pages
+  package:
+    name: Package GitHub Pages
     if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/staging')
     needs: validate
     runs-on: [self-hosted, Linux, X64, brierfield, normal-ci, github]
     permissions:
       contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      pages: read
+    outputs:
+      artifact_name: ${{ steps.artifact.outputs.name }}
+      artifact_id: ${{ steps.upload.outputs.artifact_id }}
     steps:
       - name: Check out live source
         uses: actions/checkout@v7
@@ -72,11 +71,80 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v6
 
+      # A full rerun uploads a new name; a deploy-only rerun reuses this output.
+      - name: Name Pages artifact
+        id: artifact
+        run: echo "name=github-pages-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
+
       - name: Upload Pages artifact
+        id: upload
         uses: actions/upload-pages-artifact@v5
         with:
+          name: ${{ steps.artifact.outputs.name }}
           path: _site
+
+  deploy:
+    name: Deploy GitHub Pages
+    needs: package
+    runs-on: [self-hosted, Linux, X64, brierfield, normal-ci, github]
+    permissions:
+      actions: read
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Use Node 24
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      # Upload finalization can precede visibility in GitHub's artifact index.
+      # Separate jobs also allow deploy-only reruns without a second upload.
+      - name: Wait for uploaded Pages artifact
+        timeout-minutes: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.package.outputs.artifact_id }}
+          ARTIFACT_NAME: ${{ needs.package.outputs.artifact_name }}
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import { setTimeout as sleep } from 'node:timers/promises';
+          const { GITHUB_API_URL, GITHUB_REPOSITORY, GITHUB_RUN_ID,
+            GH_TOKEN, ARTIFACT_ID, ARTIFACT_NAME } = process.env;
+          if (!ARTIFACT_ID || !ARTIFACT_NAME) throw new Error('Missing package job artifact outputs');
+          const url = new URL(`${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts`);
+          url.searchParams.set('name', ARTIFACT_NAME);
+          for (let attempt = 1; attempt <= 12; attempt++) {
+            try {
+              const response = await fetch(url, {
+                headers: { Authorization: `Bearer ${GH_TOKEN}`, Accept: 'application/vnd.github+json' },
+                signal: AbortSignal.timeout(5000)
+              });
+              if (response.ok) {
+                const { artifacts } = await response.json();
+                const matches = artifacts.filter(a => a.name === ARTIFACT_NAME);
+                if (matches.length === 1 && String(matches[0].id) === ARTIFACT_ID && !matches[0].expired) {
+                  console.log(`Pages artifact ${ARTIFACT_NAME} (${ARTIFACT_ID}) is visible (attempt ${attempt}/12).`);
+                  process.exit(0);
+                }
+                console.log(`Artifact not ready (attempt ${attempt}/12; ${matches.length} matching names).`);
+              } else {
+                console.log(`Artifact API returned HTTP ${response.status} (attempt ${attempt}/12).`);
+              }
+            } catch {
+              console.log(`Artifact lookup failed (attempt ${attempt}/12).`);
+            }
+            if (attempt < 12) await sleep(5000);
+          }
+          throw new Error('Expected Pages artifact did not become visible. Retry the failed deploy job only.');
+          JS
 
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ needs.package.outputs.artifact_name }}

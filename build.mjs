@@ -66,8 +66,24 @@ const available = books.filter(book => book.releaseDate && book.amazonUrl)
 const recentReleases = available.slice(0, 2);
 const featuredHtml = featured.map(book => bookCard(book, true)).join("\n");
 const recentReleasesHtml = recentReleases.map(book => releaseCard(book)).join("\n");
-const availableHtml = available.map(book => releaseCard(book, true)).join("\n");
-const developmentHtml = books.filter(book => !book.releaseDate).map(book => bookCard(book, false)).join("\n");
+const catalogueGroups = {
+  FICTION: ["Mystery", "Horror", "Fiction"],
+  CHILDREN: ["Children’s"],
+  PUZZLES: ["Wordsearches", "Puzzles"],
+  COLOURING: ["Colouring books"],
+  WELLBEING: ["Wellbeing", "Journals"]
+};
+const catalogueBooks = [...available, ...books.filter(book => !book.releaseDate)];
+const catalogueHtml = Object.fromEntries(Object.entries(catalogueGroups).map(([group, categories]) => [
+  group,
+  catalogueBooks.filter(book => categories.includes(book.category))
+    .map(book => book.releaseDate ? releaseCard(book, true) : bookCard(book, false)).join("\n")
+]));
+for (const book of catalogueBooks) {
+  if (!Object.values(catalogueGroups).some(categories => categories.includes(book.category))) {
+    throw new Error("Unclassified catalogue book: " + book.slug);
+  }
+}
 
 await rm(out, { recursive: true, force: true });
 await mkdir(new URL("./assets/", out), { recursive: true });
@@ -79,9 +95,10 @@ for (const page of site.pages) {
   let content = await readFile(new URL("pages/" + page.content, src), "utf8");
   content = content
     .replaceAll("{{FEATURED_BOOKS}}", featuredHtml)
-    .replaceAll("{{RECENT_RELEASES}}", recentReleasesHtml)
-    .replaceAll("{{AVAILABLE_BOOKS}}", availableHtml)
-    .replaceAll("{{DEVELOPMENT_BOOKS}}", developmentHtml);
+    .replaceAll("{{RECENT_RELEASES}}", recentReleasesHtml);
+  for (const [group, cards] of Object.entries(catalogueHtml)) {
+    content = content.replaceAll("{{CATALOGUE_" + group + "}}", cards);
+  }
 
   const canonicalPath = page.file === "index.html" ? "" : page.file;
   const canonical = site.domain + "/" + canonicalPath;
@@ -109,6 +126,7 @@ for (const page of site.pages) {
     .replaceAll("{{CANONICAL}}", canonical)
     .replaceAll("{{SOCIAL_IMAGE}}", socialImage)
     .replaceAll("{{STRUCTURED_DATA}}", structuredData)
+    .replaceAll("{{NAV_HOME}}", activeAttr("home"))
     .replaceAll("{{NAV_BOOKS}}", activeAttr("books"))
     .replaceAll("{{NAV_AUTHORS}}", activeAttr("authors"))
     .replaceAll("{{NAV_ABOUT}}", activeAttr("about"))
