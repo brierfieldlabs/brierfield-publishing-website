@@ -21,6 +21,15 @@
     "description": "The first Nether Fell mystery, featuring Margaret Preece and the peculiar business of village life."
   },
   {
+    "slug": "the-windermere-fellowship",
+    "title": "The Windermere Fellowship",
+    "author": "Ben Blackwood",
+    "meta": "Coming soon",
+    "category": "Horror",
+    "image": "assets/windermere-fellowship.jpg",
+    "description": "Beneath the tranquil waters of Windermere lies a secret that generations have paid to keep. Some traditions should never be preserved."
+  },
+  {
     "slug": "remember-when-the-1970s",
     "title": "Remember When? The 1970s",
     "author": "Brierfield Puzzles",
@@ -33,10 +42,13 @@
     "slug": "my-amazing-magical-force-field",
     "title": "My Amazing Magical Force Field",
     "author": "Debra Upton",
-    "meta": "In development",
+    "meta": "Released 18 December 2026",
     "category": "Children’s",
     "image": "assets/my-amazing-magical-force-field.jpg",
-    "description": "A children’s book by Debra Upton."
+    "description": "A children’s book by Debra Upton.",
+    "releaseDate": "2026-12-18",
+    "releaseDateDisplay": "18 December 2026",
+    "amazonUrl": "https://www.amazon.co.uk/dp/1911904019"
   },
   {
     "slug": "inner-pathway-reflective-journal",
