@@ -55,7 +55,7 @@ function releaseCard(book, onCatalogue = false) {
 const featuredSlugs = [
   "the-parish-council-has-questions",
   "remember-when-the-1970s",
-  "my-amazing-magical-force-field"
+  "the-windermere-fellowship"
 ];
 
 const featured = featuredSlugs
