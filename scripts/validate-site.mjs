@@ -162,6 +162,14 @@ for (const book of sourceBooks) {
   if (cards.length !== 2) throw new Error("Catalogue must contain each cleared book exactly once: " + book.slug);
   const card = cards[1].split("</article>")[0];
   const hasRetailer = card.includes('class="text-link release-link"');
+  const hasPreorder = card.includes('class="text-link preorder-link"');
+  if (book.preorderUrl) {
+    if (book.releaseDate || !hasPreorder || !card.includes('href="' + book.preorderUrl + '"') || !home.includes('href="' + book.preorderUrl + '"')) {
+      throw new Error("Approved preorder requires correct separate Kindle link and forthcoming status: " + book.slug);
+    }
+  } else if (hasPreorder) {
+    throw new Error("Unexpected preorder link: " + book.slug);
+  }
   if (book.releaseDate && !hasRetailer) throw new Error("Available catalogue cards require a retailer link: " + book.slug);
   if (!book.releaseDate && (hasRetailer || card.includes(" · Released "))) {
     throw new Error("Development projects must not carry release dates or retailer links: " + book.slug);
