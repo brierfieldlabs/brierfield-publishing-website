@@ -22,13 +22,14 @@ function bookCard(book, compact = false) {
     ? '<div class="' + coverClass + '"><img src="' + esc(book.image) + '" alt="Cover of ' + esc(book.title) + '" loading="lazy"></div>'
     : '<div class="' + coverClass + ' cover-placeholder" aria-label="' + esc(book.title) + ' cover not currently shown"><span>Cover to come</span></div>';
   const description = compact ? "" : '<p class="book-description">' + esc(book.description) + '</p>';
+  const preorderLink = book.preorderUrl ? '<a class="text-link preorder-link" href="' + esc(book.preorderUrl) + '" target="_blank" rel="noopener noreferrer">Pre-order Kindle edition on Amazon UK · £2.99 <span aria-hidden="true">→</span></a>' : "";
   return '<article class="book-card' + (compact ? ' book-card-compact' : '') + '"' + (compact ? '' : ' id="' + esc(book.slug) + '" tabindex="-1"') + '>' +
     cover +
     '<div class="book-copy">' +
     '<p class="book-category">' + esc(book.category) + '</p>' +
     '<h3>' + (compact ? '<a href="books.html#' + esc(book.slug) + '">' + esc(book.title) + '</a>' : esc(book.title)) + '</h3>' +
     '<p class="book-meta">' + esc(book.author) + ' · ' + esc(book.meta) + '</p>' +
-    description +
+    description + preorderLink +
     '</div></article>';
 }
 
