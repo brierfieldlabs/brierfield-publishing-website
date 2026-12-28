@@ -58,6 +58,13 @@ for (const rel of required) {
 
 const htmlFiles = (await readdir(root)).filter(name => name.endsWith(".html"));
 const broken = [];
+const socialProfiles = [
+  ["Facebook", "https://www.facebook.com/profile.php?id=61598107863341"],
+  ["Instagram", "https://www.instagram.com/brierfieldpub/"],
+  ["Threads", "https://www.threads.com/@brierfieldpub"],
+  ["Bluesky", "https://bsky.app/profile/brierfieldpub.bsky.social"],
+  ["Mastodon", "https://mastodon.social/@brierfieldpub"]
+];
 
 for (const name of htmlFiles) {
   const file = join(root, name);
@@ -122,6 +129,14 @@ for (const name of htmlFiles) {
 
   if (!html.includes('rel="icon" type="image/png" href="assets/logo-horizontal-transparent.png"')) {
     throw new Error(name + " is missing the Brierfield favicon metadata");
+  }
+
+  const socialNav = between(html, '<nav aria-label="Social media">', "</nav>");
+  const iconLinks = [...socialNav.matchAll(/<a rel="me" href="([^"]+)" aria-label="([^"]+)" title="([^"]+)">(<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">(?:<path d="[^"]+"\/>)+<\/svg>)<\/a>/g)];
+  const socialLinks = iconLinks.map(match => [match[2], match[1]]);
+  if (JSON.stringify(socialLinks) !== JSON.stringify(socialProfiles)
+      || iconLinks.some(match => match[2] !== match[3]) || /pixelfed\.social/i.test(html)) {
+    throw new Error(name + " must link to the current Brierfield social profiles only");
   }
 
   const refs = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map(match => match[1]);

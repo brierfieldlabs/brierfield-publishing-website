@@ -108,6 +108,13 @@ button{font:inherit}
 .footer-grid{display:flex;justify-content:space-between;gap:32px}
 .footer-grid nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px 20px;max-width:580px}
 .footer-grid a{color:#C5A268}
+.footer-links{display:grid;gap:16px;justify-items:end;min-width:0}
+.footer-social{text-align:right}
+.footer-social p{font-weight:700}
+.footer-social nav{gap:0 6px}
+.footer-social a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:0 0 44px;border-radius:6px;text-decoration:none}
+.footer-social a:hover{background:var(--navy-2);color:var(--white)}
+.footer-social svg{display:block;width:24px;height:24px;fill:currentColor}
 .footer-bottom{margin-top:28px;padding-top:20px;border-top:1px solid #C5A268;font-size:13px;color:#C7D4E1}
 @media (max-width:1000px){
   .wrap{width:min(100% - 36px,1180px)}
@@ -150,6 +157,8 @@ button{font:inherit}
   .cta-row{align-items:flex-start;flex-direction:column}
   .footer-grid{flex-direction:column}
   .footer-grid nav{justify-content:flex-start}
+  .footer-links{justify-items:start}
+  .footer-social{text-align:left}
 }
 @media (max-width:390px){
   .brand img{width:165px}
