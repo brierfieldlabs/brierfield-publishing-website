@@ -111,8 +111,10 @@ button{font:inherit}
 .footer-links{display:grid;gap:16px;justify-items:end;min-width:0}
 .footer-social{text-align:right}
 .footer-social p{font-weight:700}
-.footer-social nav{column-gap:16px;row-gap:0}
-.footer-social a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}
+.footer-social nav{gap:0 6px}
+.footer-social a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:0 0 44px;border-radius:6px;text-decoration:none}
+.footer-social a:hover{background:var(--navy-2);color:var(--white)}
+.footer-social svg{display:block;width:24px;height:24px;fill:currentColor}
 .footer-bottom{margin-top:28px;padding-top:20px;border-top:1px solid #C5A268;font-size:13px;color:#C7D4E1}
 @media (max-width:1000px){
   .wrap{width:min(100% - 36px,1180px)}
