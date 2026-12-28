@@ -132,9 +132,10 @@ for (const name of htmlFiles) {
   }
 
   const socialNav = between(html, '<nav aria-label="Social media">', "</nav>");
-  const socialLinks = [...socialNav.matchAll(/<a rel="me" href="([^"]+)">([^<]+)<\/a>/g)]
-    .map(match => [match[2], match[1]]);
-  if (JSON.stringify(socialLinks) !== JSON.stringify(socialProfiles) || /pixelfed\.social/i.test(html)) {
+  const iconLinks = [...socialNav.matchAll(/<a rel="me" href="([^"]+)" aria-label="([^"]+)" title="([^"]+)">(<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">(?:<path d="[^"]+"\/>)+<\/svg>)<\/a>/g)];
+  const socialLinks = iconLinks.map(match => [match[2], match[1]]);
+  if (JSON.stringify(socialLinks) !== JSON.stringify(socialProfiles)
+      || iconLinks.some(match => match[2] !== match[3]) || /pixelfed\.social/i.test(html)) {
     throw new Error(name + " must link to the current Brierfield social profiles only");
   }
 
