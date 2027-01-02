@@ -185,6 +185,9 @@ for (const book of sourceBooks) {
   } else if (hasPreorder) {
     throw new Error("Unexpected preorder link: " + book.slug);
   }
+  if (book.kindleUrl && (!book.releaseDate || !card.includes('href="' + book.kindleUrl + '"') || !home.includes('href="' + book.kindleUrl + '"'))) {
+    throw new Error("Released Kindle edition requires a separate retailer link: " + book.slug);
+  }
   if (book.releaseDate && !hasRetailer) throw new Error("Available catalogue cards require a retailer link: " + book.slug);
   if (!book.releaseDate && (hasRetailer || card.includes(" · Released "))) {
     throw new Error("Development projects must not carry release dates or retailer links: " + book.slug);
