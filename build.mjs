@@ -42,6 +42,9 @@ function releaseCard(book, onCatalogue = false) {
   const productLink = productUrl
     ? '<a class="text-link release-link" href="' + esc(productUrl) + '" target="_blank" rel="noopener noreferrer">View on ' + esc(retailer || "retailer") + ' <span aria-hidden="true">→</span></a>'
     : "";
+  const kindleLink = book.kindleUrl
+    ? '<br><a class="text-link release-link" href="' + esc(book.kindleUrl) + '" target="_blank" rel="noopener noreferrer">View on Amazon UK (Kindle eBook) <span aria-hidden="true">→</span></a>'
+    : "";
   return '<article class="book-card book-card-release"' + (onCatalogue ? ' id="' + esc(book.slug) + '" tabindex="-1"' : '') + '>' +
     cover +
     '<div class="book-copy">' +
@@ -49,7 +52,7 @@ function releaseCard(book, onCatalogue = false) {
     '<h3>' + (onCatalogue ? esc(book.title) : '<a href="books.html#' + esc(book.slug) + '">' + esc(book.title) + '</a>') + '</h3>' +
     '<p class="book-meta">' + esc(book.author) + ' · Released ' + esc(book.releaseDateDisplay) + '</p>' +
     '<p class="book-description">' + esc(book.description) + '</p>' +
-    productLink +
+    productLink + kindleLink +
     '</div></article>';
 }
 
