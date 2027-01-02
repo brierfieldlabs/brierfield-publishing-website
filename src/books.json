@@ -15,11 +15,15 @@
     "slug": "the-parish-council-has-questions",
     "title": "The Parish Council Has Questions",
     "author": "Fraser Verran",
-    "meta": "Coming 2 January 2027",
+    "meta": "Released 2 January 2027",
     "category": "Mystery",
     "image": "assets/parish-council.jpg",
     "description": "The first Nether Fell mystery, featuring Margaret Preece and the peculiar business of village life.",
-    "preorderUrl": "https://www.amazon.co.uk/dp/B0HXZ6T7WC"
+    "releaseDate": "2027-01-02",
+    "releaseDateDisplay": "2 January 2027",
+    "amazonUrl": "https://www.amazon.co.uk/dp/1911904035",
+    "productRetailer": "Amazon UK (paperback)",
+    "kindleUrl": "https://www.amazon.co.uk/dp/B0HXZ6T7WC"
   },
   {
     "slug": "the-windermere-fellowship",
